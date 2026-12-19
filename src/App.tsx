@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { ArrowDown, ArrowRight, Atom, BookOpen, Boxes, ChevronRight, Compass, Cpu, ExternalLink, FlaskConical, Globe2, GraduationCap, Layers3, Menu, Network, Search, Sparkles, Wrench, X } from 'lucide-react'
+import { ArrowDown, ArrowRight, ArrowUpRight, Atom, BookOpen, Boxes, ChevronRight, Compass, Cpu, ExternalLink, FlaskConical, Globe2, GraduationCap, Layers3, Menu, Network, Search, Sparkles, Wrench, X } from 'lucide-react'
 import { branches, cases, institutions, principles } from './data'
 
 const nav = ['Discover','Engineering','Science','Interconnections','Global Library','Labs & Tools']
@@ -9,7 +9,7 @@ function App(){
  const [selectedCase,setSelectedCase]=useState(0)
  const [mobile,setMobile]=useState(false)
  const filtered=useMemo(()=>branches.filter(b=>(b.name+' '+b.description+' '+b.topics.join(' ')).toLowerCase().includes(query.toLowerCase())),[query])
- const go=(name:string)=>{setActive(name);setMobile(false);document.getElementById(name==='Discover'?'top':name.toLowerCase().replaceAll(' ','-'))?.scrollIntoView({behavior:'smooth'})}
+ const go=(name:string)=>{setActive(name);setMobile(false);document.getElementById(name==='Discover'?'top':name.toLowerCase().replace(/ /g,'-'))?.scrollIntoView({behavior:'smooth'})}
  return <div id="top">
   <div className="announcement"><span className="pulse"/> A connected universe of engineering knowledge <span className="ann-right">Explore · Understand · Create</span></div>
   <header className="header"><a className="brand" href="#top" onClick={()=>setActive('Discover')}><span className="brand-mark"><Wrench size={21}/></span><span>VISHWAKARMA<small>ENGINEERING KNOWLEDGE INFRASTRUCTURE</small></span></a>
@@ -48,5 +48,4 @@ function App(){
   <footer><a className="brand footer-brand" href="#top"><span className="brand-mark"><Wrench size={19}/></span><span>VISHWAKARMA<small>ENGINEERING KNOWLEDGE INFRASTRUCTURE</small></span></a><span>© {new Date().getFullYear()} Vishwakarma. Built for curious minds and makers.</span><a href="mailto:hello@vishwakarma.space">Get in touch <ArrowUpRight size={14}/></a></footer>
  </div>
 }
-function ArrowUpRight(){return <ArrowRight size={15}/>}
 export default App
