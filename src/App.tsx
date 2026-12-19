@@ -1,0 +1,52 @@
+import { useMemo, useState } from 'react'
+import { ArrowDown, ArrowRight, Atom, BookOpen, Boxes, ChevronRight, Compass, Cpu, ExternalLink, FlaskConical, Globe2, GraduationCap, Layers3, Menu, Network, Search, Sparkles, Wrench, X } from 'lucide-react'
+import { branches, cases, institutions, principles } from './data'
+
+const nav = ['Discover','Engineering','Science','Interconnections','Global Library','Labs & Tools']
+function App(){
+ const [active,setActive]=useState('Discover')
+ const [query,setQuery]=useState('')
+ const [selectedCase,setSelectedCase]=useState(0)
+ const [mobile,setMobile]=useState(false)
+ const filtered=useMemo(()=>branches.filter(b=>(b.name+' '+b.description+' '+b.topics.join(' ')).toLowerCase().includes(query.toLowerCase())),[query])
+ const go=(name:string)=>{setActive(name);setMobile(false);document.getElementById(name==='Discover'?'top':name.toLowerCase().replaceAll(' ','-'))?.scrollIntoView({behavior:'smooth'})}
+ return <div id="top">
+  <div className="announcement"><span className="pulse"/> A connected universe of engineering knowledge <span className="ann-right">Explore · Understand · Create</span></div>
+  <header className="header"><a className="brand" href="#top" onClick={()=>setActive('Discover')}><span className="brand-mark"><Wrench size={21}/></span><span>VISHWAKARMA<small>ENGINEERING KNOWLEDGE INFRASTRUCTURE</small></span></a>
+   <nav className={mobile?'nav open':'nav'}>{nav.map(n=><button key={n} className={active===n?'nav-link active':'nav-link'} onClick={()=>go(n)}>{n}</button>)}</nav>
+   <div className="header-actions"><button className="search-icon" onClick={()=>document.getElementById('branch-search')?.focus()} aria-label="Search"><Search size={19}/></button><button className="menu-btn" onClick={()=>setMobile(!mobile)} aria-label="Menu">{mobile?<X/>:<Menu/>}</button><a className="outline-btn" href="#global-library">Explore library <ArrowUpRight/></a></div>
+  </header>
+  <main>
+   <section className="hero"><div className="hero-grid"/>
+    <div className="hero-content"><div className="eyebrow"><span/> THE WORLD OF ENGINEERING. ONE CONNECTED UNIVERSE.</div>
+     <h1>Engineering is not<br/>a collection of fields.<br/><em>It is a connected universe.</em></h1>
+     <p className="hero-copy">Discover the principles, disciplines, people and ideas shaping our built world — from the foundations of science to the frontiers of human ingenuity.</p>
+     <div className="hero-actions"><a className="primary-btn" href="#engineering">Explore the universe <ArrowRight size={17}/></a><a className="text-btn" href="#interconnections">See how knowledge connects <ArrowDown size={16}/></a></div>
+     <div className="hero-stats"><div><strong>12+</strong><span>Engineering domains</span></div><div><strong>06</strong><span>Foundational principles</span></div><div><strong>∞</strong><span>Knowledge connections</span></div></div>
+    </div>
+    <div className="orbit-art" aria-label="Abstract interconnected engineering knowledge illustration"><div className="orbit o1"/><div className="orbit o2"/><div className="orbit o3"/><div className="core"><Atom size={48}/><span>KNOWLEDGE</span></div><div className="orbit-node n1"><Cpu/></div><div className="orbit-node n2"><Network/></div><div className="orbit-node n3"><Layers3/></div><div className="orbit-node n4"><Globe2/></div><div className="orbit-caption">SCIENCE ↔ ENGINEERING ↔ HUMANITY</div></div>
+    <div className="hero-bottom"><span>01 / A NEW WAY TO EXPLORE</span><span>SCROLL TO DISCOVER ↓</span></div>
+   </section>
+   <section className="intro section-pad"><div className="section-kicker">01 — THE BIG PICTURE</div><div className="intro-layout"><h2>From first principles<br/>to <em>world-changing</em><br/>systems.</h2><div><p className="lead">Every engineered system is a meeting point of ideas. A bridge is mechanics, materials, geology, mathematics, economics and human need — working together.</p><p>Vishwakarma is being built as a structured gateway to understand those connections. Learn a discipline deeply. Follow an idea across boundaries. Find credible learning resources. Turn knowledge into things that work.</p><a className="inline-link" href="#interconnections">Explore interdisciplinary thinking <ArrowRight size={16}/></a></div></div></section>
+   <section id="engineering" className="section-pad dark-section"><div className="section-top"><div><div className="section-kicker">02 — THE DISCIPLINES</div><h2>Explore the engineering<br/><em>landscape.</em></h2></div><p className="section-aside">A growing map of engineering domains — their foundations, methods, applications and shared frontiers.</p></div>
+    <div className="branch-tools"><div className="search-field"><Search size={18}/><input id="branch-search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search disciplines, topics or concepts..."/>{query&&<button onClick={()=>setQuery('')}><X size={15}/></button>}</div><span>{filtered.length} DOMAINS</span></div>
+    <div className="branch-grid">{filtered.map((b,i)=><article className="branch-card" key={b.name}><div className="branch-card-top"><span className="branch-icon">{b.icon}</span><span className="branch-number">{String(i+1).padStart(2,'0')}</span></div><div className="branch-area">{b.area}</div><h3>{b.name}</h3><p>{b.description}</p><div className="topic-list">{b.topics.map(t=><span key={t}>{t}</span>)}</div><button className="card-link" onClick={()=>setQuery(b.name)}>Explore domain <ArrowUpRight/></button></article>)}</div>
+    {filtered.length===0&&<div className="empty">No matching domains yet. Try a broader term.</div>}
+   </section>
+   <section id="science" className="section-pad science-section"><div className="section-top"><div><div className="section-kicker">03 — THE FOUNDATIONS</div><h2>Start with <em>first principles.</em></h2></div><p className="section-aside">Engineering becomes clearer when the laws, models and assumptions beneath it are visible.</p></div>
+    <div className="principle-grid">{principles.map((p,i)=><article className="principle-card" key={p.title}><span className="principle-index">0{i+1} / {p.field}</span><h3>{p.title}</h3><div className="equation">{p.equation}</div><p>{p.note}</p><span className="principle-foot">FOUNDATIONAL KNOWLEDGE</span></article>)}</div>
+   </section>
+   <section id="interconnections" className="section-pad connect-section"><div className="section-top"><div><div className="section-kicker">04 — THE KNOWLEDGE ATLAS</div><h2>One problem.<br/><em>Many disciplines.</em></h2></div><p className="section-aside">Explore engineering as a network of connected ideas, not isolated subjects.</p></div>
+    <div className="case-layout"><div className="case-list">{cases.map((c,i)=><button key={c.title} onClick={()=>setSelectedCase(i)} className={selectedCase===i?'case-choice selected':'case-choice'}><span>0{i+1}</span><strong>{c.title}</strong><ChevronRight size={18}/></button>)}</div><div className="case-detail"><div className="case-label">INTERDISCIPLINARY CASE STUDY / {cases[selectedCase].tag}</div><h3>{cases[selectedCase].title}</h3><p>{cases[selectedCase].description}</p><div className="connection-map"><div className="connection-core">{cases[selectedCase].title}</div>{cases[selectedCase].links.map((l,i)=><div key={l} className={'connection-node cn'+i}><span/>{l}</div>)}</div><div className="case-note"><Sparkles size={16}/> Each connection opens a path to concepts, models, experiments and applied examples.</div></div></div>
+   </section>
+   <section id="global-library" className="section-pad library-section"><div className="section-top"><div><div className="section-kicker">05 — LEARN FROM THE WORLD</div><h2>The global engineering<br/><em>classroom.</em></h2></div><p className="section-aside">A curated gateway to authoritative learning and research resources. Materials remain on their official platforms.</p></div>
+    <div className="institution-grid">{institutions.map((x,i)=><a className="institution-card" key={x.name} href={x.url} target="_blank" rel="noreferrer"><span className="institution-num">0{i+1}</span><div><span className="institution-kind">{x.kind}</span><h3>{x.name}</h3><p>{x.detail}</p></div><ExternalLink size={17}/></a>)}</div><div className="source-policy"><BookOpen size={18}/><span><strong>Respect for knowledge and creators.</strong> Vishwakarma links to official resources and records their source, access conditions and reuse licences. We do not republish copyrighted material without permission.</span></div>
+   </section>
+   <section id="labs-&-tools" className="section-pad tools-section"><div className="section-kicker">06 — FROM KNOWING TO MAKING</div><h2>Experiment. Build.<br/><em>Make knowledge tangible.</em></h2><div className="tool-grid"><div className="tool-card"><FlaskConical/><span>01 / VIRTUAL LABS</span><h3>Explore through experiments.</h3><p>Interactive demonstrations, guided experiments and simulations with transparent assumptions.</p><b>IN DEVELOPMENT</b></div><div className="tool-card"><Wrench/><span>02 / TOOL FOUNDRY</span><h3>Useful tools for real problems.</h3><p>Engineering calculators, design utilities and reusable tools with documented methods.</p><b>IN DEVELOPMENT</b></div><div className="tool-card"><Boxes/><span>03 / PROJECT STUDIO</span><h3>Turn ideas into prototypes.</h3><p>Project pathways, design challenges, technical portfolios and research practice.</p><b>IN DEVELOPMENT</b></div><div className="tool-card"><GraduationCap/><span>04 / ENGINEERING SCHOOL</span><h3>Learn with structure.</h3><p>Progressive learning pathways, course maps, lab manuals and assessments.</p><b>IN DEVELOPMENT</b></div></div></section>
+   <section className="manifesto"><div className="manifesto-mark"><Compass size={34}/></div><div className="section-kicker">THE VISHWAKARMA VISION</div><h2>Knowledge should not end<br/>at the edge of a discipline.</h2><p>It should connect — and empower people to imagine, understand and build a better world.</p><a className="primary-btn" href="#top">Return to the beginning <ArrowRight size={17}/></a></section>
+  </main>
+  <footer><a className="brand footer-brand" href="#top"><span className="brand-mark"><Wrench size={19}/></span><span>VISHWAKARMA<small>ENGINEERING KNOWLEDGE INFRASTRUCTURE</small></span></a><span>© {new Date().getFullYear()} Vishwakarma. Built for curious minds and makers.</span><a href="mailto:hello@vishwakarma.space">Get in touch <ArrowUpRight size={14}/></a></footer>
+ </div>
+}
+function ArrowUpRight(){return <ArrowRight size={15}/>}
+export default App
